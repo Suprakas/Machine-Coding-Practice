@@ -45,9 +45,14 @@ const validateForm = () => {
     }
 
     // Experience Validation
-    
+
     if(!formData.experience){
       newErrors.experience = "Please select your experience"
+    }
+
+    //Bio Validation
+    if(formData.bio.length > 200) {
+      newErrors.bio = "Bio cann't be more than 200 characters"
     }
 
     setErrors(newErrors);
@@ -174,6 +179,7 @@ const validateForm = () => {
             value={formData.bio}
             onChange={handleChange}
           />
+          {errors.bio && <p>{errors.bio}</p>}
         </div>
 
         {/* Subscribe Checkbox */}

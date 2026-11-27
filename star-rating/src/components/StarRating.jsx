@@ -1,7 +1,8 @@
 import { useState } from "react";
 
-export default function StarRating({ totalStars = 15 }) {
+export default function StarRating({ totalStars = 20 }) {
   const stars = Array.from({ length: totalStars }, (_, index) => index + 1);
+
 
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);

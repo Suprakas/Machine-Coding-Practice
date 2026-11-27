@@ -12,7 +12,7 @@ function App() {
       return { count : state.count + 1 };
       case "Decrement" : 
       return {count : state.count - 1 };
-      case "Increment by 100" : return {count : state.count + 1 };
+      case "Increment by 100" : return {count : state.count + 100 };
       case "Set" :
         return {count : action.payload};
       case "Reset" : 

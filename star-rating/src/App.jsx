@@ -4,7 +4,7 @@ import StarRating from "./components/StarRating";
 function App() {
   return (
     <>
-      <StarRating totalStars={10} />
+      <StarRating totalStars={20} />
     </>
   );
 }
