@@ -1,0 +1,47 @@
+form {
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  padding: 8px;
+  border: 1px solid gainsboro;
+  border-radius: 4px;
+}
+
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: 6px;
+}
+
+/* Validation error messages */
+form p {
+  color: red;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Submit button */
+button {
+  padding: 10px;
+  cursor: pointer;
+}
