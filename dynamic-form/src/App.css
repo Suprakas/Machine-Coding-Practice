@@ -1,10 +1,47 @@
-form {
+
+/*
+  DAY 19 — DYNAMIC FORM
+
+  Minimal styling for machine-coding interviews.
+
+  Main focus:
+  - Functionality
+  - State management
+  - Validation
+  - Component architecture
+
+  Avoid unnecessary design complexity.
+*/
+
+/* Include padding and border within element width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Center the main form container */
+.container {
   max-width: 400px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+/*
+  Display all skill entries vertically.
+
+  Remember:
+  gap works with flex and grid layouts.
+*/
+form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
+/* Individual skill entry container */
 .skill-entry {
   display: flex;
   flex-direction: column;
@@ -14,39 +51,65 @@ form {
   border-radius: 5px;
 }
 
+/* Remove default heading margin */
 .skill-entry h4 {
   margin: 0;
 }
 
+/* Display label text above its input */
 label {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
+/* Common input styling */
 input {
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  width: 100%;
 }
 
+/* Common button styling */
 button {
   padding: 8px 12px;
   cursor: pointer;
 }
 
+/*
+  Visually indicate disabled buttons.
+
+  Actual disabling is controlled by the
+  disabled attribute in JSX.
+*/
 button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
+/* Display Add Skill and Submit side by side */
 .form-actions {
   display: flex;
   gap: 10px;
 }
 
+/* Validation error messages */
 .error {
   color: red;
   font-size: 13px;
+  margin: 0;
+}
+
+/* Display current skill count */
+.skill-count {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Maximum skill limit message */
+.limit-message {
+  font-size: 13px;
+  color: #555;
   margin: 0;
 }
