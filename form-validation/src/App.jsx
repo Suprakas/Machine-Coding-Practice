@@ -3,8 +3,7 @@ import { useState } from "react";
 
 import "./App.css";
 
-// Initial form data
-// Defined outside the component to reuse during initialization and reset
+// Initial form data - Defined outside the component to reuse during initialization and reset
 
 const initialFormData = {
   username: "",
@@ -18,20 +17,14 @@ const initialFormData = {
 };
 
 function App() {
-  // Stores all the form input values
 
   const [formData, setFormData] = useState(initialFormData);
-
-  // Stores validation errors for invalid fields
 
   const [errors, setErrors] = useState({});
 
   // Tracks which fields the user has interacted with
 
   const [touched, setTouched] = useState({});
-
-  // Centralized form validation function
-  // Accepts form data as an argument to avoid stale state values
 
   const validateForm = (data) => {
     const newErrors = {};
@@ -131,50 +124,37 @@ function App() {
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
 
-    // Create an updated form data object without mutating state
-    // Checkbox uses checked; other inputs use value
-
     const updatedFormData = {
       ...formData,
       [name]: type === "checkbox" ? checked : value,
     };
 
-    // Update the form data state
-
     setFormData(updatedFormData);
-
-    // Validate the latest form data instead of the old state snapshot
 
     validateForm(updatedFormData);
   };
 
-  // On-blur validation
-  // Executes when the user leaves a form field
+  // On-blur validation - Executes when the user leaves a form field
 
   const handleBlur = (e) => {
     const { name } = e.target;
 
-    // Mark the corresponding field as touched
+    // Mark the corresponding field as touched and validate the formData.
 
     setTouched((prev) => ({
       ...prev,
       [name]: true,
     }));
 
-    // Validate the current form data
-
     validateForm(formData);
   };
 
-  // Form submission handler
 
   const handleSubmit = (e) => {
-    // Prevent the default browser form submission
 
     e.preventDefault();
 
-    // Mark all validated fields as touched
-    // Ensures errors are displayed even for untouched fields
+    // Mark all validated fields as touched, ensures errors are displayed even for untouched fields
 
     setTouched({
       username: true,
@@ -190,20 +170,12 @@ function App() {
 
     const isValid = validateForm(formData);
 
-    // Guard clause
-    // Stop execution if the form contains validation errors
-
     if (!isValid) {
       console.log("Submitted Formdata is invalid.");
       return;
     }
 
-    // Execute only when the form is valid
-    // Simulated successful submission
-
     console.log("Formdata submitted successfully.");
-
-    // Reset form data using the reusable initial object
 
     setFormData(initialFormData);
 
