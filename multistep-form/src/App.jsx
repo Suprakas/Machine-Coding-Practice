@@ -1,13 +1,6 @@
 import { useState } from 'react'
 import './App.css'
 
-const jobRoles = [
-  "Frontend Developer",
-  "Backend Developer",
-  "Full Stack Developer",
-  "Other",
-];
-
 const initialFormData = {
   name: "",
   email: "",
@@ -17,52 +10,72 @@ const initialFormData = {
   primarySkill: "",
 };
 
-const TOTAL_STEPS = 3;
+// FOLLOW-UP 4: Dynamic steps array
+const steps = [
+  "Personal",
+  "Professional",
+  "Review"
+];
+
+// Previously: const TOTAL_STEPS = 3;
+const TOTAL_STEPS = steps.length;
+
+const jobRoles = [
+  "Frontend Developer",
+  "Backend Developer",
+  "Full Stack Developer",
+  "Other",
+];
 
 function App() {
 
   const [formData, setFormData] = useState(initialFormData);
   const [currentStep, setCurrentStep] = useState(1);
-
   const [errors, setErrors] = useState({});
+
+  // FOLLOW-UP 4: Derived state
+  const progress = (currentStep / TOTAL_STEPS) * 100;
 
   // Regular expressions
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneNoRegex = /^\d{10}$/;
 
+  // FOLLOW-UP 3: Real-time validation
   const handleChange = (e) => {
-  const { name, value } = e.target;
 
-  const updatedFormData = {
-    ...formData,
-    [name]: value
+    const { name, value } = e.target;
+
+    const updatedFormData = {
+      ...formData,
+      [name]: value
+    };
+
+    setFormData(updatedFormData);
+
+    // Validate only if the field already has an error
+    if (errors[name]) {
+
+      const newErrors = validateStep(
+        currentStep,
+        updatedFormData
+      );
+
+      setErrors((prev) => {
+
+        const updatedErrors = { ...prev };
+
+        if (newErrors[name]) {
+          updatedErrors[name] = newErrors[name];
+        } else {
+          delete updatedErrors[name];
+        }
+
+        return updatedErrors;
+      });
+    }
   };
 
-  setFormData(updatedFormData);
-
-  // Validate only if the field already has an error
-  if (errors[name]) {
-
-    const newErrors = validateStep(
-      currentStep,
-      updatedFormData
-    );
-
-    setErrors((prev) => {
-
-      const updatedErrors = { ...prev };
-
-      if (newErrors[name]) {
-        updatedErrors[name] = newErrors[name];
-      } else {
-        delete updatedErrors[name];
-      }
-
-      return updatedErrors;
-    });
-  }
-};
-
+  // FOLLOW-UP 1: Step-specific validation
   const validateStep = (step, data) => {
 
     const newErrors = {};
@@ -122,6 +135,7 @@ function App() {
     return newErrors;
   };
 
+  // FOLLOW-UP 2: Backward navigation
   const handlePrevious = () => {
 
     setErrors({});
@@ -135,6 +149,7 @@ function App() {
     });
   };
 
+  // FOLLOW-UP 2: Validated forward navigation
   const handleNext = () => {
 
     if (currentStep >= TOTAL_STEPS) {
@@ -158,6 +173,7 @@ function App() {
     });
   };
 
+  // FOLLOW-UP 2: Final submission validation
   const handleSubmit = (e) => {
 
     e.preventDefault();
@@ -198,7 +214,60 @@ function App() {
     <>
       <h3>Multistep Form</h3>
 
-      <p>Step {currentStep} of {TOTAL_STEPS}</p>
+      {/* FOLLOW-UP 4: Step indicators */}
+
+      <div className="step-indicators">
+
+        {steps.map((step, index) => {
+
+          const stepNumber = index + 1;
+
+          return (
+            <div
+              key={step}
+              className={`step-item ${
+                stepNumber === currentStep
+                  ? "active"
+                  : stepNumber < currentStep
+                    ? "completed"
+                    : ""
+              }`}
+            >
+
+              <span className="step-circle">
+                {stepNumber < currentStep
+                  ? "✓"
+                  : stepNumber}
+              </span>
+
+              <span>{step}</span>
+
+            </div>
+          );
+        })}
+
+      </div>
+
+      {/* FOLLOW-UP 4: Progress bar */}
+
+      <div className="progress-container">
+
+        <div
+          className="progress-bar"
+          style={{
+            width: `${progress}%`
+          }}
+        />
+
+      </div>
+
+      {/* FOLLOW-UP 4: Step count and progress percentage */}
+
+      <p>
+        Step {currentStep} of {TOTAL_STEPS}
+        {" - "}
+        {Math.round(progress)}%
+      </p>
 
       <form onSubmit={handleSubmit} noValidate>
 
@@ -313,9 +382,9 @@ function App() {
               <input
                 type="text"
                 name="primarySkill"
-                placeholder="Enter your primary skill"
                 value={formData.primarySkill}
                 onChange={handleChange}
+                placeholder="Enter your primary skill"
               />
 
               {errors.primarySkill && (
