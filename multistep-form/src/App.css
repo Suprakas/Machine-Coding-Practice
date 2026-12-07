@@ -12,19 +12,19 @@ body {
   padding: 20px;
 }
 
-/* Form styling */
+/* Form */
 
 .form-step {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  padding: 20px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  padding: 20px;
 }
 
+.form-step h3,
 .form-step h4,
-.form-step h5,
 .form-step p {
   margin: 0;
 }
@@ -43,7 +43,12 @@ select {
   border-radius: 4px;
 }
 
-/* Navigation buttons */
+.error {
+  color: red;
+  font-size: 13px;
+}
+
+/* Navigation */
 
 .form-actions {
   display: flex;
@@ -61,62 +66,25 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Validation errors */
-
-.error {
-  color: red;
-  font-size: 13px;
-  margin: 0;
-}
-
 /* Step indicators */
 
 .step-indicators {
   display: flex;
   justify-content: space-between;
-  margin: 20px 0;
+  margin-bottom: 15px;
+  font-size: 14px;
 }
 
-.step-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-}
-
-.step-circle {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: #ddd;
-  color: #333;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Active step */
-
-.step-item.active .step-circle {
-  background: royalblue;
-  color: white;
-}
-
-/* Completed step */
-
-.step-item.completed .step-circle {
-  background: green;
-  color: white;
+.active {
+  color: royalblue;
+  font-weight: bold;
 }
 
 /* Progress bar */
 
 .progress-container {
-  width: 100%;
   height: 8px;
-  background: gray;
+  background: #ddd;
   border-radius: 5px;
   overflow: hidden;
 }
