@@ -1,24 +1,30 @@
 import { useState } from 'react';
-import './App.css';
+import "./App.css";
 
 export default function App() {
+
   const [circles, setCircles] = useState([]);
 
-  function handleClick(e) {
-    const circle = {
-       left: e.clientX,
-      top: e.clientY 
-    };
-    setCircles((prev) => [...prev, circle]);
+  const handleClick = (e) => {
+    const newCircle = {
+      left: e.clientX,
+      top: e.clientY,
+    }
+
+    setCircles(((prev) => [...prev, newCircle]));
   }
 
   return (
-    <div className="screen" onClick={handleClick}>
-      <p>Click anywhere to draw a circle.</p>
+    <div className="container" onClick={handleClick}>
+      <p>Click anywhere for showing a circle.</p>
 
-      {circles.map((circle, index) => (
-        <div key={index} className="circle" style={circle} />
-      ))}
+      {
+        circles.map((circle, index) => (
+
+      <div className="circle" key={index} style={circle}>
+      </div>
+        ))
+      }   
     </div>
   );
 }
