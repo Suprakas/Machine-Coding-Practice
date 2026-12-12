@@ -1,0 +1,31 @@
+.container {
+  max-width: 350px;
+}
+
+.password-input {
+  display: flex;
+  gap: 5px;
+}
+
+input {
+  padding: 8px;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+.progress-container {
+  height: 10px;
+  background-color: gainsboro;
+  margin-top: 15px;
+}
+
+.progress-bar {
+  height: 100%;
+}
+
+li {
+  margin-bottom: 8px;
+}
