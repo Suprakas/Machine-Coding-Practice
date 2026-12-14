@@ -1,0 +1,57 @@
+.container {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+input,
+select {
+  padding: 8px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 15px;
+}
+
+.skill-row,
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.skill-row input,
+.password-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+}
+
+.success {
+  color: green;
+}
