@@ -1,0 +1,22 @@
+.container {
+  max-width: 400px;
+}
+
+.input-group {  
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 6px;
+}
+
+.employee-item {
+  border-bottom: 1px solid gainsboro;
+  padding: 8px 0;
+}
+
+.employee-item p {
+  margin: 5px 0;
+}
