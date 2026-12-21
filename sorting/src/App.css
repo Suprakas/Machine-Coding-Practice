@@ -1,0 +1,12 @@
+.container {
+  max-width: 500px;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+select {
+  margin-left: 8px;
+}
