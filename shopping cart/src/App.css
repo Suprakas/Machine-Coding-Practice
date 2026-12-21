@@ -1,0 +1,24 @@
+.container {
+  max-width: 800px;
+}
+
+.product-list,
+.cart {
+  margin-bottom: 20px;
+}
+
+.product-item,
+.cart-item {
+  border-bottom: 1px solid gainsboro;
+  padding: 10px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+p {
+  margin: 8px 0;
+}
