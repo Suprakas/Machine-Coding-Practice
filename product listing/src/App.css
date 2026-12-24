@@ -1,0 +1,33 @@
+.container {
+  max-width: 900px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+select {
+  margin-left: 5px;
+}
+
+.product-item {
+  border-bottom: 1px solid gainsboro;
+  padding: 10px;
+}
+
+.product-item h4,
+.product-item p {
+  margin: 5px 0;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+}
+
+.active {
+  background-color: royalblue;
+  color: white;
+}
