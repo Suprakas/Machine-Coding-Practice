@@ -1,0 +1,17 @@
+.container {
+  max-width: 600px;
+}
+
+.user-item {
+  border-bottom: 1px solid gainsboro;
+  padding: 10px;
+}
+
+.user-item h4,
+.user-item p {
+  margin: 5px 0;
+}
+
+.error {
+  color: red;
+}
