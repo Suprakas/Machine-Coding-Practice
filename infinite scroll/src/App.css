@@ -1,0 +1,20 @@
+.container {
+  max-width: 600px;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-bottom: 1px solid gainsboro;
+}
+
+.product-item h4,
+.product-item p {
+  margin: 5px 0;
+}
+
+.error {
+  color: red;
+}
