@@ -1,0 +1,26 @@
+.container {
+  max-width: 600px;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.input-group input {
+  flex: 1;
+}
+
+.product-item {
+  border-bottom: 1px solid gainsboro;
+  padding: 10px;
+}
+
+.product-item h4,
+.product-item p {
+  margin: 5px 0;
+}
+
+.error {
+  color: red;
+}
