@@ -11,17 +11,19 @@ function App() {
   const [error, setError] = useState("");
   const [hasMore, setHasMore] = useState(true);
   const [totalProducts, setTotalProducts] = useState(0);
+  const [retryCount, setRetryCount] = useState(0);
 
   const loaderRef = useRef(null);
   const isFetchingRef = useRef(false);
 
   const skip = (page - 1) * LIMIT;
 
-  // Fetch products
+  // Fetch and append products
   useEffect(() => {
     const controller = new AbortController();
 
     const fetchProducts = async () => {
+      isFetchingRef.current = true;
       setLoading(true);
       setError("");
 
@@ -39,7 +41,7 @@ function App() {
         const data = await response.json();
 
         if (!controller.signal.aborted) {
-          setProducts(data.products);
+          setProducts((prev) => [...prev, ...data.products]);
           setTotalProducts(data.total);
           setHasMore(skip + data.products.length < data.total);
         }
@@ -49,6 +51,7 @@ function App() {
         }
       } finally {
         if (!controller.signal.aborted) {
+          isFetchingRef.current = false;
           setLoading(false);
         }
       }
@@ -57,7 +60,47 @@ function App() {
     fetchProducts();
 
     return () => controller.abort();
-  }, [skip]);
+  }, [skip, retryCount]);
+
+  // Observe the sentinel
+  useEffect(() => {
+    if (loading || !hasMore || error) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries[0].isIntersecting &&
+          !isFetchingRef.current
+        ) {
+          isFetchingRef.current = true;
+          setLoading(true);
+          observer.disconnect();
+          setPage((prev) => prev + 1);
+        }
+      },
+      {
+        root: null,
+        rootMargin: "100px",
+        threshold: 0,
+      }
+    );
+
+    if (loaderRef.current) {
+      observer.observe(loaderRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [loading, hasMore, error]);
+
+  // Retry the failed page
+  const handleRetry = () => {
+    if (isFetchingRef.current) return;
+
+    isFetchingRef.current = true;
+    setLoading(true);
+    setError("");
+    setRetryCount((prev) => prev + 1);
+  };
 
   return (
     <div className="container">
@@ -87,7 +130,25 @@ function App() {
 
       {loading && <p>Loading products...</p>}
 
-      {error && <p className="error">{error}</p>}
+      {error && (
+        <div>
+          <p className="error">{error}</p>
+
+          <button onClick={handleRetry} disabled={loading}>
+            Retry
+          </button>
+        </div>
+      )}
+
+      {!hasMore && !loading && !error && (
+        <p>
+          {products.length === 0
+            ? "No products found."
+            : "All products loaded."}
+        </p>
+      )}
+
+      {hasMore && <div ref={loaderRef} className="loader" />}
     </div>
   );
 }
