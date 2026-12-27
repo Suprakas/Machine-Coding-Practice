@@ -1,0 +1,56 @@
+.container {
+  max-width: 400px;
+}
+
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.dropdown {
+  position: absolute;
+  width: 100%;
+  border: 1px solid gainsboro;
+  box-sizing: border-box;
+  background: white;
+  z-index: 1;
+}
+
+.suggestion {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestion:hover,
+.suggestion.active {
+  background: lightblue;
+}
+
+.dropdown p {
+  padding: 8px;
+  margin: 0;
+}
+
+.error {
+  color: red;
+}
+
+.product {
+  margin-top: 15px;
+  border: 1px solid gainsboro;
+  padding: 10px;
+}
+
+.product p {
+  margin: 5px 0;
+}
