@@ -1,0 +1,25 @@
+.container {
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+.explorer-row {
+  padding: 5px;
+}
+
+.folder {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.children {
+  padding-left: 20px;
+}
+
+.empty-folder {
+  color: gray;
+  font-size: 13px;
+}
