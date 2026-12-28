@@ -1,0 +1,41 @@
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.comment {
+  padding: 10px;
+  border: 1px solid gainsboro;
+  margin-bottom: 10px;
+}
+
+.comment p {
+  margin: 5px 0;
+}
+
+.replies {
+  margin: 10px 0 0 20px;
+}
+
+.comment-form,
+.reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.comment-form button {
+  align-self: flex-end;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin: 0;
+}
