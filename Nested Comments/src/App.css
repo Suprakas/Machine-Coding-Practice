@@ -1,0 +1,19 @@
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.comment {
+  padding: 10px;
+  border: 1px solid gainsboro;
+  margin-bottom: 10px;
+}
+
+.comment p {
+  margin: 5px 0;
+}
+
+.replies {
+  margin-left: 20px;
+  margin-top: 10px;
+}
