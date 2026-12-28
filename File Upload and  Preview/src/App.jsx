@@ -1,122 +1,140 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useRef, useEffect } from "react";
+import "./App.css";
+
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
+const MAX_IMAGES = 5;
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [images, setImages] = useState([]);
+  const [error, setError] = useState("");
+
+  const activeUrls = useRef(new Set());
+
+  // Release remaining object URLs on unmount
+  useEffect(() => {
+    const urls = activeUrls.current;
+
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.clear();
+    };
+  }, []);
+
+  const handleFileChange = (e) => {
+    const files = Array.from(e.target.files);
+    e.target.value = "";
+
+    if (!files.length) return;
+
+    const errors = [];
+
+    // Validate file type and size
+    const validFiles = files.filter((file) => {
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        errors.push(`${file.name}: Invalid file type.`);
+        return false;
+      }
+
+      if (file.size > MAX_FILE_SIZE) {
+        errors.push(`${file.name}: File exceeds 2 MB.`);
+        return false;
+      }
+
+      return true;
+    });
+
+    // Restrict maximum image count
+    const remainingSlots = MAX_IMAGES - images.length;
+
+    if (validFiles.length > remainingSlots) {
+      errors.push(`Maximum ${MAX_IMAGES} images are allowed.`);
+    }
+
+    const acceptedFiles = validFiles.slice(0, remainingSlots);
+
+    setError(errors.join(" "));
+
+    // Generate and track preview URLs
+    const newImages = acceptedFiles.map((file) => {
+      const previewUrl = URL.createObjectURL(file);
+
+      activeUrls.current.add(previewUrl);
+
+      return {
+        id: crypto.randomUUID(),
+        name: file.name,
+        size: file.size,
+        previewUrl,
+      };
+    });
+
+    setImages((prev) => [...prev, ...newImages]);
+  };
+
+  const handleRemove = (id) => {
+    const image = images.find((image) => image.id === id);
+
+    if (!image) return;
+
+    URL.revokeObjectURL(image.previewUrl);
+    activeUrls.current.delete(image.previewUrl);
+
+    setImages((prev) => prev.filter((image) => image.id !== id));
+  };
+
+  const handleClearAll = () => {
+    activeUrls.current.forEach((url) => {
+      URL.revokeObjectURL(url);
+    });
+
+    activeUrls.current.clear();
+
+    setImages([]);
+    setError("");
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="container">
+      <h3>Image Upload and Preview</h3>
 
-      <div className="ticks"></div>
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        onChange={handleFileChange}
+        disabled={images.length >= MAX_IMAGES}
+      />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <p>{images.length} of {MAX_IMAGES} images selected</p>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {error && <p className="error">{error}</p>}
+
+      <div className="image-list">
+        {images.map((image) => (
+          <div key={image.id} className="image-item">
+            <img src={image.previewUrl} alt={image.name} />
+
+            <p>File Name: {image.name}</p>
+            <p>
+              File Size: {(image.size / 1024).toFixed(2)} KB
+            </p>
+
+            <button onClick={() => handleRemove(image.id)}>
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <button
+        onClick={handleClearAll}
+        disabled={images.length === 0 && !error}
+      >
+        Clear All
+      </button>
+    </div>
+  );
 }
 
-export default App
+export default App;
