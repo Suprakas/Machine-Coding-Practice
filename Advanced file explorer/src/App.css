@@ -1,0 +1,47 @@
+.container {
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.folder {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.actions,
+.add-input {
+  display: flex;
+  gap: 5px;
+}
+
+.children {
+  padding-left: 20px;
+}
+
+.add-input {
+  margin: 5px 20px;
+}
+
+.empty-folder,
+.error {
+  font-size: 13px;
+}
+
+.empty-folder {
+  color: gray;
+}
+
+.error {
+  color: red;
+  margin: 5px 20px;
+}
