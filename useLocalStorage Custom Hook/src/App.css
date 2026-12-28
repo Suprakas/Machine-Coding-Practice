@@ -1,0 +1,24 @@
+.container {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.light {
+  background: white;
+  color: black;
+}
+
+.dark {
+  background: #222;
+  color: white;
+}
+
+section {
+  border-bottom: 1px solid gainsboro;
+  padding: 10px 0;
+}
+
+button {
+  margin: 5px;
+}
