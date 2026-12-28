@@ -1,0 +1,27 @@
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.input-group {
+  display: flex;
+  gap: 5px;
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 0;
+}
+
+.employee {
+  padding: 10px 0;
+  border-bottom: 1px solid gainsboro;
+}
+
+.employee p {
+  margin: 5px 0;
+}
+
+.status {
+  color: gray;
+}
